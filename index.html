@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SOP Feedback Form</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F7F5F0;
+    --surface: #FFFFFF;
+    --surface-2: #F2EFE9;
+    --border: #E2DDD6;
+    --border-strong: #C9C3BB;
+    --text-primary: #1A1714;
+    --text-secondary: #6B655E;
+    --text-muted: #9C968F;
+    --accent: #C84B2F;
+    --accent-light: #FAECE7;
+    --accent-dark: #993C1D;
+    --green: #0F6E56;
+    --green-light: #E1F5EE;
+    --radius: 10px;
+    --radius-lg: 14px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .page-wrap {
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .page-header {
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .brand-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 2px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+  }
+
+  .header-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  /* Progress */
+  .progress-bar {
+    height: 3px;
+    background: var(--border);
+    border-radius: 99px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 99px;
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+
+  /* Sections */
+  .section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1.25rem;
+  }
+
+  .section-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+
+  /* Fields */
+  .field { margin-bottom: 1.1rem; }
+  .field:last-child { margin-bottom: 0; }
+
+  label {
+    display: block;
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+
+  .req { color: var(--accent); margin-left: 2px; }
+
+  input[type="text"],
+  select,
+  textarea {
+    width: 100%;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text-primary);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: border-color 0.15s, box-shadow 0.15s;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  input[type="text"], select { height: 42px; padding: 0 14px; }
+
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B655E' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+  }
+
+  textarea {
+    padding: 12px 14px;
+    resize: vertical;
+    min-height: 108px;
+    line-height: 1.65;
+  }
+
+  input[type="text"]:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(200,75,47,0.1);
+  }
+
+  input[type="text"]::placeholder,
+  textarea::placeholder { color: var(--text-muted); }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  /* Character count */
+  .char-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 5px;
+  }
+
+  .char-count {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  /* Chips */
+  .chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .chip {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 14px;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: var(--surface);
+    transition: all 0.12s;
+    user-select: none;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .chip input { display: none; }
+
+  .chip:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-light);
+  }
+
+  .chip.selected {
+    background: var(--accent-light);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .chip-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.7;
+  }
+
+  /* Priority */
+  .priority-group { display: flex; flex-direction: column; gap: 8px; }
+
+  .priority-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all 0.12s;
+    background: var(--surface);
+  }
+
+  .priority-row input { display: none; }
+
+  .priority-row:hover { border-color: var(--border-strong); background: var(--surface-2); }
+
+  .priority-row.selected-low   { border-color: #639922; background: #EAF3DE; }
+  .priority-row.selected-med   { border-color: #BA7517; background: #FAEEDA; }
+  .priority-row.selected-high  { border-color: var(--accent); background: var(--accent-light); }
+
+  .p-badge {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .p-low-bg  { background: #EAF3DE; }
+  .p-med-bg  { background: #FAEEDA; }
+  .p-high-bg { background: var(--accent-light); }
+
+  .priority-info strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+  }
+
+  .priority-info small {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* Photo upload */
+  .photo-zone {
+    border: 1.5px dashed var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.15s;
+    position: relative;
+    background: var(--surface-2);
+  }
+
+  .photo-zone:hover { border-color: var(--accent); background: var(--accent-light); }
+  .photo-zone input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+
+  .upload-svg {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 10px;
+    color: var(--text-muted);
+  }
+
+  .photo-zone p { font-size: 14px; color: var(--text-secondary); font-weight: 500; margin-bottom: 4px; }
+  .photo-zone span { font-size: 12px; color: var(--text-muted); }
+
+  .preview-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .preview-item { position: relative; }
+
+  .preview-img {
+    aspect-ratio: 1;
+    border-radius: var(--radius);
+    object-fit: cover;
+    width: 100%;
+    border: 1px solid var(--border);
+    display: block;
+  }
+
+  .remove-btn {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(26,23,20,0.6);
+    border: none;
+    cursor: pointer;
+    color: #fff;
+    font-size: 11px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Submit */
+  .submit-btn {
+    width: 100%;
+    height: 48px;
+    border-radius: var(--radius);
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+    margin-top: 0.5rem;
+    letter-spacing: 0.01em;
+  }
+
+  .submit-btn:hover { background: var(--accent-dark); }
+  .submit-btn:active { transform: scale(0.99); }
+  .submit-btn:disabled { background: var(--border-strong); cursor: not-allowed; }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--text-primary);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 12px 20px;
+    border-radius: 99px;
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 999;
+    white-space: nowrap;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .toast.error { background: var(--accent); }
+
+  /* Success */
+  .success-state {
+    display: none;
+    text-align: center;
+    padding: 4rem 1rem;
+    animation: fadeIn 0.4s ease;
+  }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+  .success-circle {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--green-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.25rem;
+  }
+
+  .success-state h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    font-weight: 400;
+    margin-bottom: 10px;
+  }
+
+  .success-state p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    max-width: 360px;
+    margin: 0 auto 2rem;
+  }
+
+  .reset-btn {
+    padding: 12px 28px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--text-primary);
+    transition: all 0.12s;
+  }
+
+  .reset-btn:hover { background: var(--surface-2); }
+
+  /* Spinner */
+  .spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255,255,255,0.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    vertical-align: middle;
+    margin-right: 8px;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  @media (max-width: 500px) {
+    .two-col { grid-template-columns: 1fr; }
+    .preview-grid { grid-template-columns: repeat(3, 1fr); }
+    h1 { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-wrap">
+  <div class="page-header">
+    <div class="brand-eyebrow">Standard of Operations</div>
+    <h1>Staff Feedback Form</h1>
+    <p class="header-desc">Help us improve how we work. Your suggestions are reviewed by the operations team and help shape our SOPs.</p>
+  </div>
+
+  <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+
+  <div id="the-form">
+
+    <!-- Section 1: Identity -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">1</div>
+        <span class="section-title">Who are you</span>
+      </div>
+      <div class="two-col">
+        <div class="field">
+          <label>Full name <span class="req">*</span></label>
+          <input type="text" id="name" placeholder="e.g. Nguyen Van A" />
+        </div>
+        <div class="field">
+          <label>Working branch <span class="req">*</span></label>
+          <select id="branch">
+            <option value="" disabled selected>Select branch</option>
+            <option>Ben Thanh</option>
+            <option>Thao Dien</option>
+            <option>Landmark</option>
+          </select>
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <label>Your role <span class="req">*</span></label>
+        <div class="chip-group" id="role-group">
+          <label class="chip"><input type="radio" name="role" value="Kitchen" /><span class="chip-dot"></span>Kitchen</label>
+          <label class="chip"><input type="radio" name="role" value="Runner" /><span class="chip-dot"></span>Runner</label>
+          <label class="chip"><input type="radio" name="role" value="Cashier" /><span class="chip-dot"></span>Cashier</label>
+          <label class="chip"><input type="radio" name="role" value="Supervisor" /><span class="chip-dot"></span>Supervisor</label>
+          <label class="chip"><input type="radio" name="role" value="Other" /><span class="chip-dot"></span>Other</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2: Feedback -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">2</div>
+        <span class="section-title">Feedback details</span>
+      </div>
+      <div class="field">
+        <label>SOP area / department <span class="req">*</span></label>
+        <select id="sop-area">
+          <option value="" disabled selected>Select area</option>
+          <option>Food preparation & plating</option>
+          <option>Service & table flow</option>
+          <option>Cashier & payments</option>
+          <option>Opening & closing</option>
+          <option>Hygiene & cleaning</option>
+          <option>Staff communication</option>
+          <option>Customer complaints handling</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>What should be updated? <span class="req">*</span></label>
+        <textarea id="update-desc" placeholder="Describe what the current SOP says, what problem it causes, and what you suggest instead..." maxlength="800" oninput="updateCount(this,'desc-count',800)"></textarea>
+        <div class="char-row"><span class="char-count"><span id="desc-count">0</span> / 800</span></div>
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <label>Expected improvement</label>
+        <textarea id="improvement" placeholder="What outcome do you expect if this change is made?" maxlength="400" style="min-height:80px" oninput="updateCount(this,'imp-count',400)"></textarea>
+        <div class="char-row"><span class="char-count"><span id="imp-count">0</span> / 400</span></div>
+      </div>
+    </div>
+
+    <!-- Section 3: Priority -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">3</div>
+        <span class="section-title">Priority level</span>
+      </div>
+      <div class="priority-group" id="priority-group">
+        <label class="priority-row" data-val="low">
+          <input type="radio" name="priority" value="Low" />
+          <div class="p-badge p-low-bg">🟢</div>
+          <div class="priority-info">
+            <strong>Low – nice to have</strong>
+            <small>Minor improvement, not urgent</small>
+          </div>
+        </label>
+        <label class="priority-row" data-val="med">
+          <input type="radio" name="priority" value="Medium" />
+          <div class="p-badge p-med-bg">🟡</div>
+          <div class="priority-info">
+            <strong>Medium – should fix</strong>
+            <small>Causes friction or confusion regularly</small>
+          </div>
+        </label>
+        <label class="priority-row" data-val="high">
+          <input type="radio" name="priority" value="High" />
+          <div class="p-badge p-high-bg">🔴</div>
+          <div class="priority-info">
+            <strong>High – urgent</strong>
+            <small>Affects safety, quality, or customer satisfaction</small>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <!-- Section 4: Photos -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">4</div>
+        <span class="section-title">Photos (optional)</span>
+      </div>
+      <div class="photo-zone" id="photo-zone">
+        <input type="file" accept="image/*" multiple id="photo-input" onchange="handlePhotos(event)" />
+        <svg class="upload-svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="4" y="12" width="32" height="22" rx="3"/>
+          <circle cx="20" cy="23" r="6"/>
+          <path d="M16 12V10a2 2 0 012-2h4a2 2 0 012 2v2"/>
+        </svg>
+        <p>Tap to add photos</p>
+        <span>Screenshots or anything that illustrates the issue · Max 6 images</span>
+      </div>
+      <div class="preview-grid" id="preview-grid"></div>
+    </div>
+
+    <!-- Section 5: Notes -->
+    <div class="section" style="background: var(--surface-2);">
+      <div class="section-header">
+        <div class="section-num">5</div>
+        <span class="section-title">Anything else?</span>
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <label>Additional notes</label>
+        <textarea id="notes" placeholder="Any other context, examples, or ideas..." maxlength="400" style="min-height:72px" oninput="updateCount(this,'notes-count',400)"></textarea>
+        <div class="char-row"><span class="char-count"><span id="notes-count">0</span> / 400</span></div>
+      </div>
+    </div>
+
+    <button class="submit-btn" id="submit-btn" onclick="submitForm()">Submit feedback</button>
+  </div>
+
+  <!-- Success -->
+  <div class="success-state" id="success-state">
+    <div class="success-circle">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#0F6E56" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 14l6 6L23 8"/>
+      </svg>
+    </div>
+    <h2>Feedback submitted!</h2>
+    <p>Thank you. Your suggestion has been recorded and will be reviewed by the operations team.</p>
+    <button class="reset-btn" onclick="resetForm()">Submit another response</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // ─── PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL HERE ───────────────────────
+  const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw_R5iX8uOXEawsN7UWPjg1-ZWPjEBFx1bGF3BjHOzUGPDq1Xt1YXFrNNlactCrmvEzsA/exec';
+  // ──────────────────────────────────────────────────────────────────────────
+
+  // Progress tracking
+  const progressFields = ['name','branch','sop-area','update-desc'];
+  function updateProgress() {
+    const role = document.querySelector('input[name="role"]:checked');
+    const filled = progressFields.filter(id => document.getElementById(id).value.trim()).length;
+    const total = progressFields.length + 1;
+    const pct = Math.round(((filled + (role ? 1 : 0)) / total) * 100);
+    document.getElementById('progress-fill').style.width = pct + '%';
+  }
+  progressFields.forEach(id => document.getElementById(id).addEventListener('input', updateProgress));
+
+  // Chip selection
+  document.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      chip.closest('.chip-group').querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+      chip.classList.add('selected');
+      updateProgress();
+    });
+  });
+
+  // Priority selection
+  document.querySelectorAll('.priority-row').forEach(row => {
+    row.addEventListener('click', () => {
+      document.querySelectorAll('.priority-row').forEach(r => {
+        r.classList.remove('selected-low','selected-med','selected-high');
+      });
+      const val = row.dataset.val;
+      row.classList.add('selected-' + val);
+    });
+  });
+
+  // Character counts
+  function updateCount(el, countId, max) {
+    document.getElementById(countId).textContent = el.value.length;
+  }
+
+  // Photo handling
+  let photoFiles = [];
+  function handlePhotos(e) {
+    Array.from(e.target.files).forEach(file => {
+      if (photoFiles.length >= 6) return;
+      photoFiles.push(file);
+      const reader = new FileReader();
+      reader.onload = ev => addPreview(ev.target.result, photoFiles.length - 1);
+      reader.readAsDataURL(file);
+    });
+    e.target.value = '';
+  }
+  function addPreview(src, idx) {
+    const grid = document.getElementById('preview-grid');
+    const item = document.createElement('div');
+    item.className = 'preview-item';
+    item.dataset.idx = idx;
+    item.innerHTML = '<img class="preview-img" src="' + src + '" /><button class="remove-btn" onclick="removePhoto(' + idx + ')">✕</button>';
+    grid.appendChild(item);
+  }
+  function removePhoto(idx) {
+    photoFiles.splice(idx, 1);
+    const grid = document.getElementById('preview-grid');
+    grid.innerHTML = '';
+    photoFiles.forEach((f, i) => {
+      const reader = new FileReader();
+      reader.onload = ev => addPreview(ev.target.result, i);
+      reader.readAsDataURL(f);
+    });
+  }
+
+  // Toast
+  function showToast(msg, isError) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast' + (isError ? ' error' : '') + ' show';
+    setTimeout(() => { t.className = 'toast'; }, 3500);
+  }
+
+  // Submit
+  async function submitForm() {
+    const name    = document.getElementById('name').value.trim();
+    const branch  = document.getElementById('branch').value;
+    const role    = document.querySelector('input[name="role"]:checked');
+    const area    = document.getElementById('sop-area').value;
+    const desc    = document.getElementById('update-desc').value.trim();
+
+    if (!name || !branch || !role || !area || !desc) {
+      const missing = [];
+      if (!name)   missing.push('Full name');
+      if (!branch) missing.push('Branch');
+      if (!role)   missing.push('Role');
+      if (!area)   missing.push('SOP area');
+      if (!desc)   missing.push('Feedback details');
+      showToast('Please fill in: ' + missing.join(', '), true);
+      return;
+    }
+
+    const btn = document.getElementById('submit-btn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span>Submitting…';
+
+    const priority = document.querySelector('input[name="priority"]:checked');
+    const payload = {
+      timestamp:   new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }),
+      name:        name,
+      branch:      branch,
+      role:        role.value,
+      sopArea:     area,
+      feedback:    desc,
+      improvement: document.getElementById('improvement').value.trim(),
+      priority:    priority ? priority.value : 'Not specified',
+      notes:       document.getElementById('notes').value.trim(),
+      photoCount:  photoFiles.length
+    };
+
+    if (GOOGLE_SCRIPT_URL === 'YOUR_GOOGLE_SCRIPT_URL_HERE') {
+      // Demo mode — simulate success
+      await new Promise(r => setTimeout(r, 1200));
+      showSuccess();
+      return;
+    }
+
+    try {
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method:  'POST',
+        mode:    'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body:    JSON.stringify(payload)
+      });
+      showSuccess();
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = 'Submit feedback';
+      showToast('Submission failed. Please try again.', true);
+    }
+  }
+
+  function showSuccess() {
+    document.getElementById('the-form').style.display = 'none';
+    document.getElementById('success-state').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function resetForm() {
+    document.getElementById('the-form').reset();
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+    document.querySelectorAll('.priority-row').forEach(r => r.classList.remove('selected-low','selected-med','selected-high'));
+    document.getElementById('preview-grid').innerHTML = '';
+    photoFiles = [];
+    ['desc-count','imp-count','notes-count'].forEach(id => document.getElementById(id).textContent = '0');
+    document.getElementById('progress-fill').style.width = '0%';
+    const btn = document.getElementById('submit-btn');
+    btn.disabled = false;
+    btn.textContent = 'Submit feedback';
+    document.getElementById('the-form').style.display = 'block';
+    document.getElementById('success-state').style.display = 'none';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
